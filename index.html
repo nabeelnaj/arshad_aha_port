@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahamed Arshad | Automation Engineer Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins (already requested by the user) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Material Symbols for icons (already requested by the user) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        /* Custom Variables and Base Styles for Elegance */
+        :root {
+            --primary-dark: #1f2937; /* Slate-800 equivalent */
+            --secondary-accent: #3b82f6; /* Blue-500 equivalent */
+            --text-light: #f3f4f6;
+            --text-dark: #111827;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: #f8fafc; /* Slate-50 */
+        }
+
+        /* Custom Styles for Nav and Sections */
+        .nav {
+            backdrop-filter: blur(10px);
+            background-color: rgba(248, 250, 252, 0.8);
+            z-index: 50;
+        }
+        
+        /* Starry Night Sky Animation */
+        .stars {
+            background: transparent;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .stars:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Generate 100 small white stars */
+            background: radial-gradient(2px 2px at 20px 30px, var(--text-light), rgba(0,0,0,0)), 
+                        radial-gradient(2px 2px at 40px 70px, var(--text-light), rgba(0,0,0,0)), 
+                        radial-gradient(2px 2px at 100px 150px, var(--text-light), rgba(0,0,0,0)), 
+                        radial-gradient(1px 1px at 150px 200px, var(--text-light), rgba(0,0,0,0)),
+                        radial-gradient(2px 2px at 200px 30px, var(--text-light), rgba(0,0,0,0)), 
+                        radial-gradient(1px 1px at 250px 250px, var(--text-light), rgba(0,0,0,0)),
+                        radial-gradient(2px 2px at 300px 50px, var(--text-light), rgba(0,0,0,0)),
+                        radial-gradient(2px 2px at 350px 100px, var(--text-light), rgba(0,0,0,0)),
+                        radial-gradient(1px 1px at 400px 180px, var(--text-light), rgba(0,0,0,0)),
+                        radial-gradient(2px 2px at 450px 70px, var(--text-light), rgba(0,0,0,0));
+            background-size: 500px 500px;
+            animation: move-bg 120s linear infinite;
+        }
+
+        @keyframes move-bg {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(-500px);
+            }
+        }
+        
+        .shooting-star {
+            position: absolute;
+            top: -100px;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(-45deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 0));
+            border-radius: 50%;
+            box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.8);
+            animation: shooting-star-anim 5s linear infinite;
+        }
+        .shooting-star:nth-child(2) { left: 40%; animation-delay: 2s; }
+        .shooting-star:nth-child(3) { left: 70%; animation-delay: 4s; }
+        .shooting-star:nth-child(4) { left: 10%; animation-delay: 6s; }
+
+        @keyframes shooting-star-anim {
+            0% {
+                transform: translate(0, 0) rotate(25deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-1000px, 1000px) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile Side Panel */
+        .side-panel {
+            transition: 0.3s;
+            width: 0;
+            position: fixed;
+            z-index: 100;
+            top: 0;
+            right: 0;
+            background-color: var(--primary-dark);
+            overflow-x: hidden;
+            padding-top: 60px;
+            height: 100%;
+            box-shadow: -4px 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .side-panel a {
+            padding: 8px 8px 8px 32px;
+            text-decoration: none;
+            font-size: 20px;
+            color: var(--text-light);
+            display: block;
+            transition: 0.3s;
+        }
+        
+        .side-panel .closebtn {
+            position: absolute;
+            top: 0;
+            right: 25px;
+            font-size: 36px;
+            margin-left: 50px;
+        }
+
+        /* Project Card Hover Effect */
+        .project {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .project:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Checkmark SVG for Skills */
+        .icon-checkmark {
+            fill: var(--secondary-accent);
+        }
+
+        /* Hide Scrollbar for a cleaner look */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Star Background for Hero Section -->
+<div class="stars"></div>
+<div class="shooting-star" style="left: 20%;"></div>
+<div class="shooting-star" style="left: 60%;"></div>
+<div class="shooting-star" style="left: 90%;"></div>
+
+<!-- Navigation Bar (Fixed/Sticky) -->
+<header class="nav sticky top-0 w-full shadow-lg border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="logo">
+                <a href="#profile" class="text-xl font-bold text-gray-900 tracking-wider">Ahamed Arshad</a>
+            </div>
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#about" class="text-gray-600 hover:text-blue-600 transition duration-150">About</a>
+                <a href="#skills" class="text-gray-600 hover:text-blue-600 transition duration-150">Skills</a>
+                <a href="#projects" class="text-gray-600 hover:text-blue-600 transition duration-150">Projects</a>
+                <a href="#expierience" class="text-gray-600 hover:text-blue-600 transition duration-150">Experience</a>
+                <a href="#contact" class="px-4 py-1.5 text-white bg-blue-600 rounded-full hover:bg-blue-700 transition duration-150 shadow-md">Contact Me</a>
+            </nav>
+            <!-- Mobile Menu Icon -->
+            <div class="md:hidden">
+                <button class="text-gray-600 hover:text-gray-900" onclick="toggleMenu()">
+                    <span class="material-symbols-outlined text-3xl">menu</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Side Panel Menu -->
+<div id="side-panel" class="side-panel">
+    <a href="javascript:void(0)" class="closebtn" onclick="closeMenu()">×</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#skills" onclick="closeMenu()">Skills</a>
+    <a href="#projects" onclick="closeMenu()">Projects</a>
+    <a href="#expierience" onclick="closeMenu()">Experience</a>
+    <a href="#contact" onclick="closeMenu()">Contact Me</a>
+</div>
+
+<main>
+    <!-- Hero/Profile Section -->
+    <section id="profile" class="relative bg-gray-900 text-white min-h-screen flex items-center justify-center pt-16 pb-12 overflow-hidden">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-center gap-12 p-8 relative z-10">
+           
+            <!-- Profile Image (Placeholder for elegance) -->
+            <div class="profile-image w-56 h-56 md:w-80 md:h-80 bg-gray-700 rounded-full overflow-hidden shadow-2xl border-4 border-blue-500 flex items-center justify-center animate-pulse">
+               
+                <!-- Placeholder for Ahamed Arshad's Image -->
+               <img 
+                src="images/arshad_4.png" 
+                alt="Ahamed Arshad - Professional Profile Picture" 
+                class="w-full h-full object-cover"
+            >
+                <span class="text-6xl font-extrabold"></span>
+            </div>
+            
+            <!-- Profile Info -->
+            <div class="profile-info text-center md:text-left">
+                <p class="mb-2 text-blue-300 font-medium text-lg">Hello, I'm</p>
+                <h1 class="text-5xl md:text-7xl font-bold mb-2 tracking-tight">Ahamed Arshad</h1>
+                <p class="font-light text-2xl md:text-3xl mb-8 text-gray-300">Aspiring Automation Engineer</p>
+
+                <!-- Buttons -->
+                <div class="flex justify-center md:justify-start space-x-4 mb-8">
+                    <a href="resume.pdf" target="_blank" class="btn btn-color-2 px-6 py-3 border border-blue-500 text-blue-500 rounded-full hover:bg-blue-500 hover:text-white transition duration-300 shadow-lg">
+                        Download CV
+                    </a>
+                    <a href="#contact" class="btn btn-color-1 px-6 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition duration-300 shadow-lg">
+                        Contact Info
+                    </a>
+                </div>
+
+                <!-- Social Media -->
+                <div class="flex justify-center md:justify-start space-x-6">
+                    <a href="https://github.com/Arshad856" target="_blank" title="GitHub" class="text-gray-400 hover:text-blue-500 transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 3c0-1.1-1.35-1.99-2.66-.41-1.28.37-2.34.6-3.85.6-1.51 0-2.57-.23-3.85-.6C5.44 1.01 4.1 1.9 4.1 3a5.07 5.07 0 0 0-.09 1.77A5.44 5.44 0 0 0 2 11.02c0 5.42 3.3 6.61 6.44 7a3.37 3.37 0 0 0 .94 2.61V22"/></svg>
+                    </a>
+                    <a href="https://linkedin.com/in/ahamed-arshad" target="_blank" title="LinkedIn" class="text-gray-400 hover:text-blue-500 transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-lg text-gray-500 mb-2">Get To Know More</p>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-12">About Me</h1>
+            
+            <div class="flex flex-col lg:flex-row items-center justify-center gap-12">
+                <!-- Image Container -->
+                <div class="w-full lg:w-1/3 max-w-sm rounded-xl overflow-hidden shadow-xl border border-gray-100 p-4">
+                    <img src="images/arshad logo 1.png" alt="Ahamed Arshad" class="rounded-lg object-cover w-full h-auto">
+                </div>
+
+                <!-- Text & Details Container -->
+                <div class="lg:w-2/3 text-left space-y-8">
+                    <!-- Bio -->
+                    <div>
+                        <p class="text-gray-700 leading-relaxed text-lg">
+                            Final-year undergraduate specializing in **Instrumentation and Automation Technology** at the University of Colombo,
+                            with a strong passion for Embedded Systems, Internet of Things (IoT), and intelligent automation. Seeking a six-month
+                            internship opportunity to apply my skills in embedded programming, circuit design, and AI-integrated IoT systems while
+                            contributing to innovative, real-world projects.
+                        </p>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="mt-8">
+                        <h3 class="text-2xl font-semibold text-gray-800 border-b-2 border-blue-500 inline-block pb-1 mb-4">Education</h3>
+                        <p class="font-semibold text-xl text-gray-700">Bachelor of Engineering Technology (Hons) in Instrumentation and Automation</p>
+                        <p class="text-gray-500">University of Colombo | July. 2021 – Present</p>
+                    </div>
+
+                    <!-- Areas of Interest -->
+                    <div class="mt-8">
+                        <h3 class="text-2xl font-semibold text-gray-800 border-b-2 border-blue-500 inline-block pb-1 mb-4">Areas Of Interests</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm font-medium rounded-full shadow-sm">Programming</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm font-medium rounded-full shadow-sm">Circuit Design</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm font-medium rounded-full shadow-sm">AI-integrated IoT systems</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-lg text-gray-500 mb-2">Explore my</p>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-12">Technical Skills</h1>
+
+            <div class="flex flex-col lg:flex-row justify-center gap-8 lg:gap-16">
+                <!-- Languages Card -->
+                <div class="w-full lg:w-1/2 p-6 bg-white rounded-xl shadow-lg border border-gray-100 hover:shadow-2xl transition duration-300">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2">Languages</h2>
+                    <div class="grid grid-cols-2 gap-y-4 gap-x-8 text-left">
+                        <!-- Skill Item -->
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 icon-checkmark flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M9 20l-7-7 2.828-2.828L9 14.343 18.172 5.172 21 8z"/></svg>
+                            <div>
+                                <h3 class="font-semibold text-gray-700">C / C++</h3>
+                                <p class="text-sm text-gray-500">Experienced</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 icon-checkmark flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M9 20l-7-7 2.828-2.828L9 14.343 18.172 5.172 21 8z"/></svg>
+                            <div>
+                                <h3 class="font-semibold text-gray-700">Python</h3>
+                                <p class="text-sm text-gray-500">Experienced</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 icon-checkmark flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M9 20l-7-7 2.828-2.828L9 14.343 18.172 5.172 21 8z"/></svg>
+                            <div>
+                                <h3 class="font-semibold text-gray-700">Flutter/Dart</h3>
+                                <p class="text-sm text-gray-500">Experienced</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 icon-checkmark flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M9 20l-7-7 2.828-2.828L9 14.343 18.172 5.172 21 8z"/></svg>
+                            <div>
+                                <h3 class="font-semibold text-gray-700">MATLAB</h3>
+                                <p class="text-sm text-gray-500">Intermediate</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 icon-checkmark flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M9 20l-7-7 2.828-2.828L9 14.343 18.172 5.172 21 8z"/></svg>
+                            <div>
+                                <h3 class="font-semibold text-gray-700">Arduino</h3>
+                                <p class="text-sm text-gray-500">Intermediate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools & Technology Card -->
+                <div class="w-full lg:w-1/2 p-6 bg-white rounded-xl shadow-lg border border-gray-100 hover:shadow-2xl transition duration-300">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2">Tools & Technology</h2>
+                    <div class="grid grid-cols-2 gap-y-4 gap-x-8 text-left">
+                        <!-- Skill Item -->
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 icon-checkmark flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M9 20l-7-7 2.828-2.828L9 14.343 18.172 5.172 21 8z"/></svg>
+                            <div>
+                                <h3 class="font-semibold text-gray-700">SolidWorks</h3>
+                                <p class="text-sm text-gray-500">Experienced</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 icon-checkmark flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M9 20l-7-7 2.828-2.828L9 14.343 18.172 5.172 21 8z"/></svg>
+                            <div>
+                                <h3 class="font-semibold text-gray-700">Altium</h3>
+                                <p class="text-sm text-gray-500">Experienced</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 icon-checkmark flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M9 20l-7-7 2.828-2.828L9 14.343 18.172 5.172 21 8z"/></svg>
+                            <div>
+                                <h3 class="font-semibold text-gray-700">STM-32 / AVR</h3>
+                                <p class="text-sm text-gray-500">Experienced</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 icon-checkmark flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M9 20l-7-7 2.828-2.828L9 14.343 18.172 5.172 21 8z"/></svg>
+                            <div>
+                                <h3 class="font-semibold text-gray-700">Firebase</h3>
+                                <p class="text-sm text-gray-500">Experienced</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 icon-checkmark flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M9 20l-7-7 2.828-2.828L9 14.343 18.172 5.172 21 8z"/></svg>
+                            <div>
+                                <h3 class="font-semibold text-gray-700">ESP-32</h3>
+                                <p class="text-sm text-gray-500">Intermediate</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 icon-checkmark flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M9 20l-7-7 2.828-2.828L9 14.343 18.172 5.172 21 8z"/></svg>
+                            <div>
+                                <h3 class="font-semibold text-gray-700">ArcGIS</h3>
+                                <p class="text-sm text-gray-500">Experienced</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-lg text-gray-500 mb-2">Checkout My</p>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-12">Projects</h1>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1: Compost Machine -->
+                <div class="project bg-gray-50 p-6 rounded-xl shadow-md border border-gray-100 text-left">
+                    <div class="h-48 bg-gray-200 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                        <img src="https://placehold.co/400x200/52525b/ffffff?text=IoT+Compost+Machine" alt="IoT Compost Machine" class="w-full h-full object-cover">
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-800 mb-1">Automation</h2>
+                    <h3 class="text-xl font-semibold text-blue-600 mb-3">IoT-Enabled Fully Automatic Compost Machine</h3>
+                    <p class="text-gray-600 text-sm">
+                        Engineered a fully automated composting machine using **ESP32-S3**, with real-time monitoring and control through a Firebase-integrated IoT architecture and a **Flutter** mobile app. Implemented HTTP REST API for Firebase communication and NTP protocol for scheduling.
+                    </p>
+                    <div class="mt-4">
+                        <span class="inline-block bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full">Final Year Project</span>
+                    </div>
+                </div>
+
+                <!-- Project 2: School Belling System -->
+                <div class="project bg-gray-50 p-6 rounded-xl shadow-md border border-gray-100 text-left">
+                    <div class="h-48 bg-gray-200 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                        <img src="https://placehold.co/400x200/ef4444/ffffff?text=Smart+Bell+System" alt="IoT Based Automatic School Belling System" class="w-full h-full object-cover">
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-800 mb-1">Embedded System</h2>
+                    <h3 class="text-xl font-semibold text-blue-600 mb-3">IoT Based Automatic School Belling System</h3>
+                    <p class="text-gray-600 text-sm space-y-2">
+                        <span class="block">• Developed an automated school bell system with real-time scheduling via **Firebase RealtimeDB**.</span>
+                        <span class="block">• Integrated audio instructions after each bell using **I2S audio protocol**.</span>
+                        <span class="block">• Implemented using **ESP32S3** with C++ in Arduino IDE for wireless and cloud-based control.</span>
+                    </p>
+                    <div class="mt-4">
+                        <span class="inline-block bg-red-100 text-red-700 text-xs px-3 py-1 rounded-full">C++/Embedded</span>
+                    </div>
+                </div>
+
+                <!-- Project 3: Agrarian Monitoring System -->
+                <div class="project bg-gray-50 p-6 rounded-xl shadow-md border border-gray-100 text-left">
+                    <div class="h-48 bg-gray-200 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                        <img src="https://placehold.co/400x200/10b981/ffffff?text=Drone+Agri+Monitoring" alt="Agrarian Drone System" class="w-full h-full object-cover">
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-800 mb-1">Software / GIS</h2>
+                    <h3 class="text-xl font-semibold text-blue-600 mb-3">Agrarian– Drone Based Agriculture Monitoring System</h3>
+                    <p class="text-gray-600 text-sm space-y-2">
+                        <span class="block">• Designed a database and deployed it on AWS Aurora (MySQL/S3 compatibility).</span>
+                        <span class="block">• Used DroneDeploy and Pix-4D Capture for mission planning and image capture of rice paddy fields.</span>
+                        <span class="block">• Processed images using DroneDeploy and Pix-4D to generate 3D point cloud and orthomosaic images.</span>
+                    </p>
+                    <div class="mt-4">
+                        <span class="inline-block bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full">AWS/GIS/Drone</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="expierience" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-4xl mx-auto">
+            <p class="text-lg text-gray-500 mb-2 text-center">My Professional Journey</p>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-12 text-center">Work Experience</h1>
+
+            <div class="border-l-4 border-blue-500 pl-6 space-y-12">
+                <!-- Experience Box 1 -->
+                <div class="relative bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="absolute -left-3 top-6 w-6 h-6 bg-blue-500 rounded-full border-4 border-white"></div>
+                    <div class="education-content">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Electrical and Electronics Engineer - Intern</h3>
+                        <p class="text-blue-600 font-medium">Lumala, City Cycle Industries Manufacturing</p>
+                        <p class="text-sm text-gray-500 mb-4">February 2024 – August 2024 | Panadura, Srilanka</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Worked in the RnD department of an electric bicycle company, focusing on solar-powered e-carts.</li>
+                            <li>Designed and optimized electrical systems including motors, controllers, sensors, and solar panels.</li>
+                            <li>Developed and tested battery packs and BMS for electric vehicles to ensure performance and safety.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-3xl mx-auto text-center">
+            <p class="text-lg text-gray-500 mb-2">Get in Touch</p>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-12">Contact Me</h1>
+
+            <div class="flex flex-col sm:flex-row justify-center space-y-6 sm:space-y-0 sm:space-x-8 p-6 bg-gray-50 rounded-xl shadow-inner border border-gray-100">
+                
+                <!-- Email Detail -->
+                <div class="flex items-center space-x-3 group">
+                    <div class="p-3 bg-blue-100 rounded-full group-hover:bg-blue-600 transition duration-300">
+                        <span class="material-symbols-outlined text-blue-600 group-hover:text-white">mail</span>
+                    </div>
+                    <div class="text">
+                        <a href="mailto:ml.ahamedarshad@gmail.com" class="text-gray-700 hover:text-blue-600 font-medium transition duration-300">ml.ahamedarshad@gmail.com</a>
+                    </div>
+                </div>
+
+                <!-- LinkedIn Detail -->
+                <div class="flex items-center space-x-3 group">
+                    <div class="p-3 bg-blue-100 rounded-full group-hover:bg-blue-600 transition duration-300">
+                        <svg class="w-6 h-6 text-blue-600 group-hover:text-white" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                    </div>
+                    <div class="text">
+                        <a href="https://linkedin.com/in/ahamed-arshad" target="_blank" class="text-gray-700 hover:text-blue-600 font-medium transition duration-300">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Back to Top Button -->
+<button id="backToTopBtn" class="fixed bottom-8 right-8 bg-blue-600 text-white p-3 rounded-full shadow-lg opacity-0 transition-opacity duration-300 hover:bg-blue-700" style="display: none;" onclick="scrollToTop()">
+    <span class="material-symbols-outlined">arrow_upward</span>
+</button>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-gray-400 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <nav class="footer-nav mb-6">
+            <div class="flex justify-center space-x-6 flex-wrap">
+                <a href="#about" class="hover:text-blue-500 transition duration-150">About</a>
+                <a href="#skills" class="hover:text-blue-500 transition duration-150">Skills</a>
+                <a href="#projects" class="hover:text-blue-500 transition duration-150">Projects</a>
+                <a href="#expierience" class="hover:text-blue-500 transition duration-150">Experience</a>
+                <a href="#contact" class="hover:text-blue-500 transition duration-150">Contact Me</a>
+            </div>
+        </nav>
+        <p class="text-sm">Copyright © 2025 Digital Sign. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // Smooth Scrolling Function
+    function smoothScroll(targetId) {
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+            window.scrollTo({
+                top: targetElement.offsetTop - 64, // Offset by nav height
+                behavior: 'smooth'
+            });
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Apply smooth scrolling to all internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                smoothScroll(this.getAttribute('href'));
+                // Close the menu if a link inside it was clicked
+                if (window.innerWidth <= 768) {
+                    closeMenu();
+                }
+            });
+        });
+
+        // Back to Top Button Logic
+        const backToTopBtn = document.getElementById('backToTopBtn');
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.style.display = "block";
+                backToTopBtn.style.opacity = "1";
+            } else {
+                backToTopBtn.style.opacity = "0";
+                // Hide after transition for accessibility/clickability
+                setTimeout(() => {
+                    if (backToTopBtn.style.opacity === "0") {
+                        backToTopBtn.style.display = "none";
+                    }
+                }, 300);
+            }
+        };
+    });
+
+    // Mobile Menu Toggle Functions
+    function toggleMenu() {
+        const sidePanel = document.getElementById("side-panel");
+        // Use inline styling based on width property for state
+        if (sidePanel.style.width === "250px") {
+            sidePanel.style.width = "0";
+        } else {
+            sidePanel.style.width = "250px";
+        }
+    }
+
+    function closeMenu() {
+        document.getElementById("side-panel").style.width = "0";
+    }
+
+    function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+
+</script>
+</body>
+</html>
